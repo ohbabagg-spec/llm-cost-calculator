@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM Cost Calculator — Compare API & Agent Token Budgets</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>LLM Cost Calculator</h1>
+      <p>Estimate monthly &amp; annual API spend for chatbots, RAG, and multi-agent loops. Editable reference rates (USD per 1M tokens).</p>
+    </div>
+    <button id="exportCsvBtn" class="btn">Export CSV</button>
+  </header>
+
+  <main class="container">
+    <section class="card controls">
+      <h2>Workload Parameters</h2>
+      <div class="grid">
+        <label>
+          <span>Requests / day</span>
+          <input id="requestsPerDay" type="number" min="1" value="1000" />
+        </label>
+        <label>
+          <span>Avg input tokens / call</span>
+          <input id="inputTokens" type="number" min="1" value="1800" />
+        </label>
+        <label>
+          <span>Avg output tokens / call</span>
+          <input id="outputTokens" type="number" min="1" value="600" />
+        </label>
+        <label>
+          <span>Agent steps / request</span>
+          <input id="agentSteps" type="number" min="1" max="50" value="2" />
+        </label>
+        <label>
+          <span>Cached input share (<strong id="cacheVal">30%</strong>)</span>
+          <input id="cachePct" type="range" min="0" max="90" value="30" />
+        </label>
+        <label>
+          <span>Batch API discount (<strong id="batchVal">0%</strong>)</span>
+          <input id="batchPct" type="range" min="0" max="50" value="0" />
+        </label>
+      </div>
+
+      <div class="summary-strip" id="summaryStrip"></div>
+
+      <h3 class="subhead">Add Custom Model</h3>
+      <form id="customForm" class="custom-form">
+        <input id="cName" type="text" placeholder="Model name" required />
+        <input id="cProvider" type="text" placeholder="Provider" required />
+        <input id="cIn" type="number" step="0.01" min="0" placeholder="Input $/1M" required />
+        <input id="cOut" type="number" step="0.01" min="0" placeholder="Output $/1M" required />
+        <button class="btn primary" type="submit">Add</button>
+      </form>
+    </section>
+
+    <section class="card results">
+      <div class="results-head">
+        <h2>Monthly Cost Comparison</h2>
+        <span class="note">Sorted lowest → highest · click prices to edit</span>
+      </div>
+      <div id="bars" class="bars"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Provider</th>
+              <th>Input $/1M</th>
+              <th>Output $/1M</th>
+              <th>Monthly</th>
+              <th>Annual</th>
+              <th>Per 1k Req</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
